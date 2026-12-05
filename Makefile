@@ -1,36 +1,31 @@
-# Project configuration
 APP_NAME = student-management
-IMAGE_TAG = v1
-CONTAINER_NAME = student-v1
-PORT = 8080
+VERSION ?= v1
+CONTAINER_NAME = student-$(VERSION)
+PORT ?= 8080
 
-# Build Spring Boot JAR
+.PHONY: build docker-build run stop clean logs
+
 build:
 	cd app && mvn clean package -DskipTests
 
-# Build Docker image
 docker-build: build
-	docker build -t $(APP_NAME):$(IMAGE_TAG) ./app
+	docker build \
+		-t $(APP_NAME):$(VERSION) \
+		./app
 
-# Run Docker container
 run:
 	docker run -d \
 		--name $(CONTAINER_NAME) \
 		-p $(PORT):8080 \
-		$(APP_NAME):$(IMAGE_TAG)
+		-e APP_VERSION=$(VERSION) \
+		-e FEATURE_ADVANCED_SEARCH=false \
+		$(APP_NAME):$(VERSION)
 
-# Stop Docker container
 stop:
 	docker stop $(CONTAINER_NAME)
 
-# Remove Docker container
 clean:
 	docker rm -f $(CONTAINER_NAME)
 
-# Show container logs
 logs:
 	docker logs -f $(CONTAINER_NAME)
-
-# Show Docker images
-images:
-	docker images

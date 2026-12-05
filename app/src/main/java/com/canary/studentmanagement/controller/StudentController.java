@@ -18,12 +18,16 @@ public class StudentController {
     private final StudentService studentService;
     private final VersionService versionService;
 
+    private final FeatureFlagService featureFlagService;
+
     public StudentController(
             StudentService studentService,
-            VersionService versionService) {
+            VersionService versionService,
+            FeatureFlagService featureFlagService) {
 
         this.studentService = studentService;
         this.versionService = versionService;
+        this.featureFlagService = featureFlagService;
     }
 
     // Identifier la version
@@ -73,12 +77,21 @@ public class StudentController {
             @RequestParam String name,
             @RequestParam String city) {
 
-        if (!versionService.isV2()) {
+        // if (!versionService.isV2()) {
+        //     return ResponseEntity
+        //             .status(HttpStatus.NOT_FOUND)
+        //             .body(Map.of(
+        //                 "message",
+        //                 "Advanced search is not available in V1"
+        //             ));
+        // }
+        
+        if (!featureFlagService.isAdvancedSearchEnabled()) {
             return ResponseEntity
                     .status(HttpStatus.NOT_FOUND)
                     .body(Map.of(
                         "message",
-                        "Advanced search is not available in V1"
+                        "Advanced search is disabled"
                     ));
         }
 

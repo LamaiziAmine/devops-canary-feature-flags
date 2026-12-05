@@ -3,6 +3,7 @@ package com.canary.studentmanagement.controller;
 import com.canary.studentmanagement.model.Student;
 import com.canary.studentmanagement.service.StudentService;
 import com.canary.studentmanagement.service.VersionService;
+import com.canary.studentmanagement.service.FeatureFlagService;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -85,7 +86,7 @@ public class StudentController {
         //                 "Advanced search is not available in V1"
         //             ));
         // }
-        
+
         if (!featureFlagService.isAdvancedSearchEnabled()) {
             return ResponseEntity
                     .status(HttpStatus.NOT_FOUND)

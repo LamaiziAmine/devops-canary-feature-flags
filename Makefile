@@ -29,3 +29,39 @@ clean:
 
 logs:
 	docker logs -f $(CONTAINER_NAME)
+
+
+
+
+
+# Kubernetes configuration
+NAMESPACE = student-management
+
+# Load Docker images into Minikube
+minikube-load:
+	minikube image load student-management:v1
+	minikube image load student-management:v2
+
+# Deploy Kubernetes resources
+k8s-deploy:
+	kubectl apply -f kubernetes/app/namespace.yaml
+	kubectl apply -f kubernetes/app/deployment-stable.yaml
+	kubectl apply -f kubernetes/app/service-stable.yaml
+	kubectl apply -f kubernetes/app/deployment-canary.yaml
+	kubectl apply -f kubernetes/app/service-canary.yaml
+
+# Show Kubernetes resources
+k8s-status:
+	kubectl get pods -n $(NAMESPACE)
+	kubectl get services -n $(NAMESPACE)
+
+# Port forwarding - Stable
+k8s-port-stable:
+	kubectl port-forward -n $(NAMESPACE) service/student-stable 8081:80
+
+# Port forwarding - Canary
+k8s-port-canary:
+	kubectl port-forward -n $(NAMESPACE) service/student-canary 8082:80
+
+
+k8s-up: minikube-load k8s-deploy k8s-status

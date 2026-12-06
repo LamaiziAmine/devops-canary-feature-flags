@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: student-stable
+  namespace: student-management
+spec:
+  selector:
+    app: student-management
+    version: v1
+  ports:
+    - port: 80
+      targetPort: 8080
+  type: ClusterIP

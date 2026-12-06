@@ -1,0 +1,5 @@
+com\canary\studentmanagement\model\Student.class
+com\canary\studentmanagement\service\VersionService.class
+com\canary\studentmanagement\StudentManagementApiApplication.class
+com\canary\studentmanagement\service\StudentService.class
+com\canary\studentmanagement\controller\StudentController.class

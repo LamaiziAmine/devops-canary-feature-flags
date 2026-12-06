@@ -18,7 +18,7 @@ run:
 		--name $(CONTAINER_NAME) \
 		-p $(PORT):8080 \
 		-e APP_VERSION=$(VERSION) \
-		-e FEATURE_ADVANCED_SEARCH=false \
+		-e UNLEASH_API_URL=http://host.docker.internal:4242/api/ \
 		$(APP_NAME):$(VERSION)
 
 stop:

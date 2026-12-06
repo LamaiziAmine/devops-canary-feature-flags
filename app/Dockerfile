@@ -13,7 +13,6 @@ EXPOSE 8080
 # Configuration par défaut
 ENV APP_VERSION=v1
 ENV SERVER_PORT=8080
-ENV FEATURE_ADVANCED_SEARCH=false
 
 # Démarrer Spring Boot
 ENTRYPOINT ["java", "-jar", "app.jar"]
